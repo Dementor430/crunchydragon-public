@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CrunchyDragon</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="popup">
+<h1>CrunchyDragon</h1>
+<p class="muted" id="account"></p>
+<dl class="facts">
+  <dt>History rows collected</dt><dd id="rowsCollected">0</dd>
+  <dt>Rows without episode data</dt><dd id="rowsWithoutEpisodeData">0</dd>
+  <dt>End of history reached</dt><dd id="endReached">no</dd>
+</dl>
+<p class="notice" id="hint"></p>
+<div class="actions">
+  <button class="primary" id="review">Review changes</button>
+  <button id="openHistory">Open Crunchyroll History</button>
+</div>
+<div class="actions">
+  <button id="forget">Forget collected data</button>
+</div>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

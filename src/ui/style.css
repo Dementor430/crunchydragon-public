@@ -1,0 +1,133 @@
+:root {
+  color-scheme: light dark;
+  --accent: #f47521;
+  --muted: #6b7280;
+  --border: #d1d5db;
+  --good: #2e7d32;
+  --bad: #c62828;
+  --surface: #f6f6f7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --muted: #9ca3af;
+    --border: #3f3f46;
+    --good: #81c784;
+    --bad: #ef9a9a;
+    --surface: #27272a;
+  }
+}
+body {
+  font: 15px/1.5 system-ui, sans-serif;
+  margin: 0;
+  padding: 16px;
+}
+body.popup {
+  width: 320px;
+}
+body.page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+h1 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+h2 {
+  font-size: 17px;
+  margin: 28px 0 8px;
+}
+p {
+  margin: 8px 0;
+}
+.muted {
+  color: var(--muted);
+}
+.notice {
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  padding: 8px 12px;
+  margin: 12px 0;
+}
+.error {
+  border-left-color: var(--bad);
+}
+button {
+  font: inherit;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: inherit;
+  cursor: pointer;
+}
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+dl.facts {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  margin: 12px 0;
+}
+dl.facts dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  font-weight: 600;
+}
+td.result-applied {
+  color: var(--good);
+}
+td.result-failed,
+td.result-not_sent {
+  color: var(--bad);
+}
+a {
+  color: inherit;
+}
+button.busy::before {
+  content: '';
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 8px;
+  vertical-align: -0.1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+button.busy:disabled {
+  opacity: 0.85;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

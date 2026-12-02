@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "CrunchyDragon",
+  "version": "0.0.0",
+  "description": "Brings your MyAnimeList anime list up to date from your Crunchyroll watch history.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "identity",
+    "storage",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://myanimelist.net/*",
+    "https://api.myanimelist.net/*",
+    "https://graphql.anilist.co/*"
+  ],
+  "background": {
+    "service_worker": "service_worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "CrunchyDragon",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.crunchyroll.com/*"
+      ],
+      "js": [
+        "page_listener.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.crunchyroll.com/*"
+      ],
+      "js": [
+        "relay.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

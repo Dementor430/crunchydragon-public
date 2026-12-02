@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CrunchyDragon: review changes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<h1>CrunchyDragon: review changes</h1>
+<p class="muted" id="account"></p>
+
+<div class="notice" id="status" hidden></div>
+<div class="notice error" id="problem" hidden></div>
+
+<div id="connectPanel" hidden>
+  <p>Connect your MyAnimeList account first. A MyAnimeList window opens and asks you to allow CrunchyDragon.</p>
+  <div class="actions"><button class="primary" id="connect">Connect MyAnimeList</button></div>
+</div>
+
+<div id="previewPanel" hidden>
+  <p id="summary"></p>
+  <p class="muted">Tip: Crunchyroll's English site language gives the cleanest show names. Other languages work too.</p>
+  <div class="notice" id="incomplete" hidden>
+    The history was not collected to the end. This preview covers only what was collected so far.
+    Open Crunchyroll's History page and scroll to the bottom, then refresh this preview.
+  </div>
+
+  <h2>Proposed changes</h2>
+  <p id="noChanges" hidden>Your MyAnimeList is up to date with the collected history. There is nothing to change.</p>
+  <table id="changes" hidden>
+    <thead>
+      <tr><th><input type="checkbox" id="tickAll" title="Tick or untick all rows" aria-label="Tick or untick all rows"></th><th>Show</th><th>On MyAnimeList now</th><th>After Apply</th><th>Result</th></tr>
+    </thead>
+    <tbody id="changeRows"></tbody>
+  </table>
+  <div class="actions">
+    <button class="primary" id="apply">Apply ticked changes</button>
+    <button id="refresh">Refresh preview</button>
+  </div>
+  <div class="notice" id="applyResult" role="status" hidden></div>
+  <p class="muted">Nothing is written to MyAnimeList until you press Apply. Scores are never changed, episode counts are never lowered and completed shows stay completed. Rows you untick stay unticked next time.</p>
+
+  <h2>Skipped</h2>
+  <p id="noSkipped" hidden>Nothing was skipped.</p>
+  <table id="skipped" hidden>
+    <thead><tr><th>Show</th><th>Episodes</th><th>Why</th></tr></thead>
+    <tbody id="skippedRows"></tbody>
+  </table>
+  <p class="muted" id="skippedNotes"></p>
+</div>
+
+<div class="actions"><button id="disconnect" hidden>Disconnect MyAnimeList</button></div>
+<script type="module" src="preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "crunchydragon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension that brings a MyAnimeList anime list up to date from Crunchyroll watch history.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "zip": "node scripts/build.mjs && node scripts/zip.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "fix": "eslint . --fix",
+    "check": "npm run typecheck && npm run lint && npm run test",
+    "fixture": "tsx scripts/make_fixture.ts",
+    "record-lookups": "tsx scripts/record_lookups.ts"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.7",
+    "@types/node": "^26.6.6",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.15.0",
+    "fflate": "^0.8.3",
+    "gts": "^7.0.0",
+    "happy-dom": "^21.0.4",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.0"
+  }
+}
